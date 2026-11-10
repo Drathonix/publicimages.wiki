@@ -306,3 +306,47 @@ do
 } while (condition);
 // This loop always runs the code inside once, and if condition is set to false inside the loop it will exit.
 ```
+## A Complicated Example
+I made this to demonstrate just how complex control logic can get. If you can understand this you probably can pass an intro to CS course.
+```C#
+/* This is an example of more advanced control flow behavior with nested loops.
+ *  The purpose is to demonstrate that break statements only break the current loop.
+ *  It also demonstrates labels and goto statements.
+ *  This loop will loop infinitely unless the goto statement runs.
+ *  The inner loops prints up to 10 random numbers between 0-99 unless that number < 20.
+ *  If the number if 90 the goto statement is called and the loops exit.
+ *  If the number is between 30 and 40 inclusive the number is not printed because the loop continues.
+ */
+Random rand = new Random();
+l1:  while (true)
+{
+    Console.WriteLine("AGAIN");
+    for (int i = 0; i < 10; i++)
+    {
+        int k = rand.Next(100);
+        if (k >= 30 && k <= 40)
+        {
+            continue;
+        }
+        Console.WriteLine(k);
+        if (k == 90)
+        {
+            // Exits the while loop.
+            // Goto statements go to a specific line of code. Functionally, every loop ends with a hidden goto statement which restarts the loop code. Isn't that interesting?
+            goto l2;
+            // If labelled breaks were allowed this would exit the while loop.
+            // Currently this is a preview feature for the C# language but other languages may support it.
+            //break l1;
+        }
+        if (k < 20)
+        {
+            // Breaks this for loop.
+            break;
+        }
+    }
+}
+l2:
+{
+    Console.WriteLine("Goto called loop broken.");
+}
+```
