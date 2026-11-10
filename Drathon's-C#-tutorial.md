@@ -98,3 +98,31 @@ else
 // Without running the program, what are p and i's values here?
 Console.WriteLine($"p={p},i={i}");
 ```
+One last thing on ifs.
+```C#
+// This is kind of a strange operator but you would be surprised how useful it is. Consider this statement:
+// Randomly generates an int that is either 0 or 1.
+int i = new Random().Next(2);
+if (i == 0)
+{
+    i = 1;
+}
+else
+{
+    i = 2;
+}
+Console.WriteLine(i);
+// Obviously i will be set to 1. Here's a different way to write that statement.
+i = new Random().Next(1);
+i = i == 0 ? 1 : 2;
+Console.WriteLine(i);
+// This is known as the "ternary operator". Effectively it simplies an if-else statement into a 3 part statement.
+// The first part i == 0 is the condition.
+// The second, between the '?' and the ':' is the true statement.
+// The third after the ':' is the false statement.
+// I personally love this operator its very useful for simple logic like this but quite unideal in more complicated systems.
+```
+### Switch Statements
+Sometimes you need to account for many possibilities at the same time. In this case using if statements may be completely unideal for humans to write but also for a computer to run. Switch statements allow accounting for many conditions on one switch efficiently.
+```
+```
