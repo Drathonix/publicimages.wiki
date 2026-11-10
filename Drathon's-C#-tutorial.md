@@ -251,3 +251,35 @@ foreach (var item in strings)
 // If you run this program you will see it print two "Nice!" and one "You're so mean :(" and no other nices. Why?
 // The "break" statement exits the current loop. This is a very useful thing to remember so DONT FORGET IT.
 ```
+## While Loops
+```C#
+bool condition = true;
+Random random = new Random();
+// While loops loop as long as the provided condition is true.
+while (condition)
+{
+    int i = random.Next(10);
+    if (i == 5)
+    {
+        condition = false;
+    }
+    Console.WriteLine(i + " : " + condition);
+}
+// This loop prints random numbers between 0-9 until choosing 5.
+
+// Time to teach you the "continue" statement.
+int k = 20;
+while (k > 0)
+{
+    // Equivalent as k = k-1. --k is also a thing and yes this is just like k++ and ++k but it does minus one instead.
+    k--;
+    int i = random.Next(20);
+    if (i < 10)
+    {
+        // Continue is similar to break in that it instantly ends the current iteration of the loop but rather than exitting the loop it continues to the next iteration.
+        continue;
+    }
+    Console.WriteLine(i);
+}
+//This loop will print choose 20 numbers between 0-19 but it will only print numbers between 10-19.
+```
