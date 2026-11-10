@@ -283,3 +283,26 @@ while (k > 0)
 }
 //This loop will print choose 20 numbers between 0-19 but it will only print numbers between 10-19.
 ```
+### Do While Loops
+```
+// Do While loops are much rarer to find in a program but they still have uses so I'll show you one.
+bool condition = false;
+do
+{
+    Console.WriteLine("How did this run while condition is false???");
+} while (condition);
+// If you run this program the code within do runs one time even though condition is false, why?
+// Well look at the structure of this loop. "do" comes first and "while" comes after.
+// Basically in a do while loop first all the code within "do" is executed and then the condition is checked.
+// If the condition is true the do code is executed again. 
+// Here's a loop that will actually loop at least once.
+Random rand = new Random();
+condition = true;
+do
+{
+    double d = rand.NextDouble();
+    condition = d < 0.5F;
+    Console.WriteLine(d + " : " + condition);
+} while (condition);
+// This loop always runs the code inside once, and if condition is set to false inside the loop it will exit.
+```
