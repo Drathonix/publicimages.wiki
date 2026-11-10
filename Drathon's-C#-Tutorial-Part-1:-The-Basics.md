@@ -350,3 +350,6 @@ l2:
     Console.WriteLine("Goto called loop broken.");
 }
 ```
+
+# Conclusion
+[You're done with part 1 move on to part 2 now](https://github.com/Drathonix/publicimages/wiki/Drathon's-C%23-Tutorial-Part-2:-Functions,-Classes,-Fields,-and-Methods)
