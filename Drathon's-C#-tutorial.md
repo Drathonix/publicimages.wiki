@@ -284,7 +284,7 @@ while (k > 0)
 //This loop will print choose 20 numbers between 0-19 but it will only print numbers between 10-19.
 ```
 ### Do While Loops
-```
+```C#
 // Do While loops are much rarer to find in a program but they still have uses so I'll show you one.
 bool condition = false;
 do
