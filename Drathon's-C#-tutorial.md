@@ -124,7 +124,7 @@ Console.WriteLine(i);
 ```
 ### Switch Statements
 Sometimes you need to account for many possibilities at the same time. In this case using if statements may be completely unideal for humans to write but also for a computer to run. Switch statements allow accounting for many conditions on one switch efficiently. Switch statements can operator on many different data types but I don't use them too often so I'll only provide one example to keep things short. It's important to know that they exist.
-```
+```C#
 // Int between 0 and 10.
 int i = new Random().Next(10);
 
@@ -157,5 +157,50 @@ switch (i)
         break;
     }
 }
+```
+# Loops
+Loops are a way to repeatedly run code. There are a few different types of loops in C# and you should know and understand all of them.
+## For Loops
+```C#
+// This may seem like intimidating syntax but its quite simple
+//      VVV - Creates a variable 'i' and sets it to 0 before starting the loop
+//             VVV - This condition will be checked before the loop runs its code.
+//                     VVV - This condition is called after each iteration of the loop. 
+// Basically, this loop runs one time for every integer between 0 and 9 inclusive.
+for(int i = 0; i < 10; i++)
+{
+    Console.WriteLine(i);
+}
+// This loop runs one time for every integer between 0 and 10 inclusive.
+for (int i = 0; i <= 10; i++)
+{
+    Console.WriteLine(i);
+}
+// This loop runs one time for every even integer between 0 and 10 inclusive (0 is considered even)
+for (int i = 0; i <= 10; i+=2)
+{
+    Console.WriteLine(i);
+}
+// This loop runs one time for every odd integer between 1 and 9 inclusive
+for (int i = 1; i < 10; i += 2)
+{
+    Console.WriteLine(i);
+}
+int k = 5;
+// Yes this is actually a thing you can do!
+for(;k < 10; k++)
+{
+    // The loop will still run if no code is inside.
+}
+// Try to figure out what k is equal to here without running the code.
+Console.WriteLine("P1: " + k);
 
+// Ok now for a real test. Try to figure out what 'l' is after this loop finishes
+int l = 0;
+k = 0;
+for(;k < 5; k++)
+{
+    l = k - l;
+}
+Console.WriteLine("P2: " + l);
 ```
