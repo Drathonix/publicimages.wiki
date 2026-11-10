@@ -204,3 +204,50 @@ for(;k < 5; k++)
 }
 Console.WriteLine("P2: " + l);
 ```
+## Foreach loops
+```C#
+// Ok so I will briefly explain what an "IEnumerable" is. An "IEnumerable" is an object which contains enumerable data.
+// Data is enumerable if it can be arranged into an ordered structure where each datum is given a unique number to represent it.
+// As an example "abcdef" can be enumerated as 1=a,2=b,3=c,4=d,5=e,6=f.
+// Many objects in C# including Arrays and Lists are already IEnumerables and anything which implements IEnumerable is easily loopable in a foreach loop.
+// For this reason I will briefly introduce arrays here but they will be fully explained later.
+
+Random rand = new Random();
+int[] numbers = new int[10];
+// Here I am filling the array with 10 random integers between 0-9.
+for (int i = 0; i < numbers.Length; i++)
+{
+    numbers[i] = rand.Next(10);
+}
+
+// This is a foreach loop. It will loop through every number sequentially.
+int k = 0;
+foreach (int n in numbers)
+{
+    Console.WriteLine($"numbers[{k}]={n}");
+    // This is shorthand for k = k+1. Though I should say there is also ++k which on its own is also shorthand for k = k+1.
+    // If you're wondering what k++ and ++k do differently here's the explaination.
+    // In the statement "int l = ++k" Assuming k = 1. l = 2 and k = 2 after this statement runs.
+    // In the statement "int l = k++" Assuming k = 1. l = 1 and k = 2 after this statement runs.
+    // Why? ++k increments k first and then accesses the value stored in k. k++ accesses the value stored in k and then increments it.
+    // Hence, on its own k++ and ++k are functionally the same but when used in some situations it may be useful.
+    // I personally avoid doing this outside of incrementing as I find it extremely confusing and frankly pointless. You likely don't need to know this unless you're doing some significant optimization work.
+    k++;
+}
+// While we're at it let me teach you the "break" statement.
+string[] strings = ["hi", "bye", "I HATE YOU", "hello", "whatsup"];
+foreach (var item in strings)
+{
+    if(item == "I HATE YOU")
+    {
+        Console.WriteLine("You're so mean :(");
+        break;
+    }
+    else
+    {
+        Console.WriteLine("Nice!");
+    }
+}
+// If you run this program you will see it print two "Nice!" and one "You're so mean :(" and no other nices. Why?
+// The "break" statement exits the current loop. This is a very useful thing to remember so DONT FORGET IT.
+```
