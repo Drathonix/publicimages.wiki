@@ -123,6 +123,39 @@ Console.WriteLine(i);
 // I personally love this operator its very useful for simple logic like this but quite unideal in more complicated systems.
 ```
 ### Switch Statements
-Sometimes you need to account for many possibilities at the same time. In this case using if statements may be completely unideal for humans to write but also for a computer to run. Switch statements allow accounting for many conditions on one switch efficiently.
+Sometimes you need to account for many possibilities at the same time. In this case using if statements may be completely unideal for humans to write but also for a computer to run. Switch statements allow accounting for many conditions on one switch efficiently. Switch statements can operator on many different data types but I don't use them too often so I'll only provide one example to keep things short. It's important to know that they exist.
 ```
+// Int between 0 and 10.
+int i = new Random().Next(10);
+
+switch (i)
+{
+    // if i == 0. One liner. All cases must end with a break statement.
+    case 0: Console.WriteLine("hi");
+    break;
+    
+    // if i == 1.
+    case 1:
+    {
+        Console.WriteLine("bonjour");
+        break;
+    }
+    case 5:
+    {
+        Console.WriteLine("hola");
+        break;
+    }
+    case 8:
+    {
+        Console.WriteLine("bonjourno");
+        break;
+    }
+    // if none of the cases are met this statement will be ran instead.
+    default:
+    {
+        Console.WriteLine("bye");
+        break;
+    }
+}
+
 ```
