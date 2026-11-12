@@ -284,20 +284,29 @@ If you run the Example() method (while its inside the Apple class) you will see 
 ## References
 Now references might be more difficult to understand. Just know you're not really forced to use these but it is nice that C# allows for such behavior. We can pass references into methods instead of values explicitly, here's how:
 ```C#
-static void EatApple(Apple apple, int times){
-    apple.Size-=times;
-    times=-times;
-    apple = new Apple(){
-       Size = apple.Size-10,
-       Color = apple.Color
+//                   VVV The ref keyword indicates that you're passing in a reference.
+static void EatApple(ref Apple apple, ref int times)
+{
+    // Even though "apple" is a reference of an Apple instance this line is functionally no different from when a value is passed in.
+    apple.Size -= times;
+    // This line sets the value of the REFERENCE stored in "times" to -negative the current value stored in the times reference.
+    times = -times;
+    // This line sets the value of the REFERENCE stored in "apple" to a new apple instance with the same color but a with a size -10.
+    apple = new Apple()
+    {
+        Size = apple.Size - 10,
+        Color = apple.Color
     };
 }
-static void Example(){
+static void Example()
+{
     Apple apple = Apple.RandomApple();
     Console.WriteLine(apple.Size);
     int timesToEat = 5;
     Console.WriteLine(timesToEat);
-    EatApple(apple,timesToEat);
+    //       VVV Anytime a method requires a ref you must use the ref keyword on any non ref variables you pass in.
+    EatApple(ref apple, ref timesToEat);
+    // You can see that the changes made to apple and timesToEat inside the EatApple method persisted outside the method.
     Console.WriteLine(apple.Size);
     Console.WriteLine(timesToEat);
 }
