@@ -72,7 +72,7 @@ PrintL();
 ```
 Hopefully this should be enough for you to understand what functions are.
 # Classes, Fields, and Methods
-Ok so this is extremely important. Lock in. Classes provide us ways to reuse code in other files. Lets start by looking at an example a class
+Ok so this is extremely important. Lock in. [Classes](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes) provide us ways to reuse code in other files. Lets start by looking at an example a class
 ```C#
 // Classes always have a name.
 class Apple
