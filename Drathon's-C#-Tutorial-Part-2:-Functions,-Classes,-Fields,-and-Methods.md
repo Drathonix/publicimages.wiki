@@ -146,8 +146,8 @@ class Apple
 }
 ```
 Now you try. Create a file "Apple.cs" and paste the code in there. In your main program, mess around with creating apples yourself and using the static random apple. Maybe even eat my favorite apple actually don't do this or I'll kill you and EVERYONE YOU LOVE YOU HAVE BEEN WARNED.
-# [Properties](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties)
-I think properties are a little more complicated syntax wise hence why I've separated them. Take a look this class-fragment
+# Properties
+I think [properties](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties) are a little more complicated syntax wise hence why I've separated them. Take a look this class-fragment
 ```C#
 class Apple
 {
