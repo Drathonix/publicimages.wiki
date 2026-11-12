@@ -1,5 +1,5 @@
 # Scopes
-Before we talk about object oriented programming (OOP) principles we have to talk about scopes. Take a look at this code
+Before we talk about object oriented programming (OOP) principles we have to talk about [scopes](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/scope). Take a look at this code
 ```C#
 {
  {
@@ -36,7 +36,7 @@ If I notice more rules I'll list them here.
 Anyways, understanding scopes is important for how OOP works. So now that that's done lets get into it.
 
 # Functions
-A Function is an object which can be Invoked with 0 or more arguments to perform tasks and possibly return a value. Functions exist outside of all classes.
+A [Function](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/building-software/local-functions) is an object which can be Invoked with 0 or more arguments to perform tasks and possibly return a value. Functions exist outside of all classes.
 Here's some examples
 ```C#
 // VVV This indicates the function returns an integer.
