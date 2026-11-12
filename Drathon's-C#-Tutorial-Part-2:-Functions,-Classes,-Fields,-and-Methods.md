@@ -268,7 +268,7 @@ void EatApple(Apple apple, int times){
     apple = new Apple(){
        Size = apple.Size-10,
        Color = apple.Color
-    }
+    };
 }
 void Example(){
     Apple apple = Apple.RandomApple();
@@ -290,7 +290,7 @@ void EatApple(Apple apple, int times){
     apple = new Apple(){
        Size = apple.Size-10,
        Color = apple.Color
-    }
+    };
 }
 void Example(){
     Apple apple = Apple.RandomApple();
