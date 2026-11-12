@@ -262,7 +262,7 @@ void EatApple(Apple apple, int times){
 ```
 If "apple" is not a reference why does changing its Size value not change the value of "apple". Well this is because "apple.Size" References the apple instance's Size field and changes the value of that reference. So what happens if we do this:
 ```C#
-void EatApple(Apple apple, int times){
+static void EatApple(Apple apple, int times){
     apple.Size-=times;
     times=-times;
     apple = new Apple(){
@@ -270,7 +270,7 @@ void EatApple(Apple apple, int times){
        Color = apple.Color
     };
 }
-void Example(){
+static void Example(){
     Apple apple = Apple.RandomApple();
     Console.WriteLine(apple.Size);
     int timesToEat = 5;
@@ -284,7 +284,7 @@ If you run the Example() method (while its inside the Apple class) you will see 
 ## References
 Now references might be more difficult to understand. Just know you're not really forced to use these but it is nice that C# allows for such behavior. We can pass references into methods instead of values explicitly, here's how:
 ```C#
-void EatApple(Apple apple, int times){
+static void EatApple(Apple apple, int times){
     apple.Size-=times;
     times=-times;
     apple = new Apple(){
@@ -292,7 +292,7 @@ void EatApple(Apple apple, int times){
        Color = apple.Color
     };
 }
-void Example(){
+static void Example(){
     Apple apple = Apple.RandomApple();
     Console.WriteLine(apple.Size);
     int timesToEat = 5;
