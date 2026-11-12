@@ -248,6 +248,59 @@ class Apple
     }
 }
 ```
-
+# Passing by Value Vs Passing by Reference
+I think it's important to understand this now. What do I mean by "value" and reference"? Starting with value a value is a state within the computer, when a value is changed the original value is lost. A reference is a location which points to a value, when a reference's value is changed the reference remains the same, but if a reference is changed to another reference the original reference is lost. This probably still confuse you so lets look at some actual code.
+## Values
+```C#
+public static void EatApple(Apple apple, int times){...}
+```
+In this method two values are being accepted: the first value is actually a REFERENCE to an instance of an Apple, the second value just some number. I bet I confused you there right? Well consider how you would subtract "times" from the Apple's size value. It would look like this
+```C#
+public static void EatApple(Apple apple, int times){
+    apple.Size-=times;
+}
+```
+If "apple" is not a reference why does changing its Size value not change the value of "apple". Well this is because "apple.Size" References the apple instance's Size field and changes the value of that reference. So what happens if we do this:
+```C#
+public static void EatApple(Apple apple, int times){
+    apple.Size-=times;
+    times=-times;
+    apple = new Apple(){
+       Size = apple.Size-10,
+       Color = apple.Color
+    }
+}
+public static void Example(){
+    Apple apple = Apple.RandomApple();
+    Console.WriteLine(apple.Size);
+    int timesToEat = 5;
+    Console.WriteLine(timesToEat);
+    Apple.EatApple(apple,timesToEat);
+    Console.WriteLine(apple.Size);
+    Console.WriteLine(timesToEat);
+}
+```
+If you run the Example() method (while its inside the Apple class) you will see that after the EatApple method is called "apple"'s size value will be changed but "timesToEat" will remain unchanged. This is because (possibly repeating myself) when you pass "apple" and "timesToEat" into EatApple what you are actually doing is passing a reference to an Apple instance as a value and passing a int value. Changing the value of times within the method has no effect on the value passed into the method. Likewise changing the value of "apple" inside the EatApple method have no effect on the value being passes into the method.
+## References
+Now references might be more difficult to understand. Just know you're not really forced to use these but it is nice that C# allows for such behavior. We can pass references into methods instead of values explicitly, here's how:
+```C#
+public static void EatApple(Apple apple, int times){
+    apple.Size-=times;
+    times=-times;
+    apple = new Apple(){
+       Size = apple.Size-10,
+       Color = apple.Color
+    }
+}
+public static void Example(){
+    Apple apple = Apple.RandomApple();
+    Console.WriteLine(apple.Size);
+    int timesToEat = 5;
+    Console.WriteLine(timesToEat);
+    Apple.EatApple(apple,timesToEat);
+    Console.WriteLine(apple.Size);
+    Console.WriteLine(timesToEat);
+}
+```
 # Useful Resources
 https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties
