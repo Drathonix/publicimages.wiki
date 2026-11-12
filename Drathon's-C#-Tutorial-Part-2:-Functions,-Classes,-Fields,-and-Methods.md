@@ -146,3 +146,105 @@ class Apple
 }
 ```
 Now you try. Create a file "Apple.cs" and paste the code in there. In your main program, mess around with creating apples yourself and using the static random apple. Maybe even eat my favorite apple actually don't do this or I'll kill you and EVERYONE YOU LOVE YOU HAVE BEEN WARNED.
+# Properties
+I think properties are a little more complicated syntax wise hence why I've separated them. Take a look this class-fragment
+```C#
+class Apple
+{
+    // ...
+    // What if we wanted to prohibit the Size field from being modified incorrectly?
+    // Well first of all changing the access modifier from public to private prevents the field from being accessed outside the class
+    private int Size = 1;
+
+    // This is what's known as a "setter" the purpose of a setter is to provide a way for a value to be modified while controlling the changes being made.
+    // In this case the size value is clamped to a number between 0 and 10 preventing the size from being changed to a number outside this range.
+    public void SetSize(int size)
+    {
+        Size = Math.Clamp(size,0,10);
+    }
+    // This is what's known as a "getter"
+    // The purpose of a getter is to return the field's current value however you may find it necessary to change the returned value.
+    public int GetSize()
+    {
+        return Size;
+    }
+    // ...
+}
+```
+Now, setters and getters became extremely common-place in the computer science world so some modern languages saw it necessary to implement a simple way to create them. In C# a field with a getter method and optionally a setter method is known as a "Property". In source code accessing a property is no different from accessing a field, but internally every time a property value is gotten it calls the property's getter method and every time its value is set its setter method is called. Here's a few examples of a property using the Apple class' Size field.
+```C#
+class Apple
+{
+    // In this case the size field has a getter method declared but no setter method. Since this is an empty getter method there is no functional difference between this and a field.
+    //                         VVV - This sets the property's initital value.
+    public int Size { get; } = 1;
+}
+
+class Apple
+{
+    // In this case the size field has a getter and setter declared. Once again this is still not functionally different from a field.
+    public int Size { get; set; } = 1;
+}
+
+class Apple
+{
+    // This property declares a getter which adds 10 to the value of the property and a setter which clamps the size between 0 and 10.
+    //                    VVV "=>" this is lambda syntax I will explain lamda expressions later as they're awesome.                                   
+    //                        VVV "field" is a keyword which returns the reference to the property's internal field, its functionally the same as referencing the Size field (when it is a field not a property).
+    //                                                         VVV "value" is a keyword which references the value being passed into the setter method. Basically when the line "Size = 10;" executes 10 is the value.
+    public int Size { get => field + 10; set => field = int.Clamp(value, 0, 10); } = 1;
+}
+
+class Apple
+{
+    // This property is functionally the same as the previous one, I'm doing this to show that there are many ways you can write these.
+    public int Size
+    {
+        get
+        {
+            return field + 10;
+        }
+        set
+        {
+            field = int.Clamp(value, 0, 10);
+        }
+    } = 1;
+}
+
+class Apple
+{
+    // This is the "required" keyword. It indicates that this property must be set when a new instance of Apple is created.
+    //                                     VVV As you can see, there is no default value at the end of this property.
+    public required int Size { get; set; }
+}
+
+class Apple
+{
+    /* Here's a weird one. This is a property with a "backing field".
+     * This may seem redundant since properties usually have their own field and in many cases it might be but it is useful in some cases.
+     * Properties with backing fields do not internally create their own field, they instead use the backing field referrence.
+     * This allows code outside of the Apple class to access the property, forcing them to use the setter and getter methods.
+     * Meanwhile code within the Apple class can modify the backing field directly, allowing for greater control.
+     * Hopefully you understand this concept but don't worry too much about using it I imagine its only useful for some very specific cases. Its good to have in the back of your mind.
+    */
+
+    // It's standard to start private members with "_". Following standard is good but even I forget to do this all the time so don't sweat it.
+
+    private int _size = 1;
+    public int Size { get => _size + 10; set => _size = int.Clamp(value, 0, 10); }
+
+    // Anyways this method bypasses the Size property allowing us to set the size to eleven.
+    public void SetSizeTo(int _size)
+    {
+        // I haven't used the "this" keyword yet because it hasn't been necessary to. "this" simply is a reference to the instance a method is called on.
+        // Static methods cannot reference this.
+        // Why was it necessary here, well in this case I purposefully included a parameter named "_size" which hides the field "_size". Therefore to reference the field I had to reference the instance which has the field using "this."
+        this._size = _size;
+    }
+    // This method bypasses the property's getter allowing us to get the actual size rather than the size+10.
+    public int GetActualSize()
+    {
+        return _size;
+    }
+}
+```
