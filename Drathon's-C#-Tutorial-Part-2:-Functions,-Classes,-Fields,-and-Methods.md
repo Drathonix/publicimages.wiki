@@ -275,7 +275,7 @@ static void Example(){
     Console.WriteLine(apple.Size);
     int timesToEat = 5;
     Console.WriteLine(timesToEat);
-    Apple.EatApple(apple,timesToEat);
+    EatApple(apple,timesToEat);
     Console.WriteLine(apple.Size);
     Console.WriteLine(timesToEat);
 }
@@ -297,7 +297,7 @@ static void Example(){
     Console.WriteLine(apple.Size);
     int timesToEat = 5;
     Console.WriteLine(timesToEat);
-    Apple.EatApple(apple,timesToEat);
+    EatApple(apple,timesToEat);
     Console.WriteLine(apple.Size);
     Console.WriteLine(timesToEat);
 }
